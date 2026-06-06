@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Основы vue</title>
+    <link rel="stylesheet" href="assets/css/bootstrap-superhero.min.css">
+    <style>
+        table {
+            width: 100%;
+            margin-top: 25px;
+            border-collapse: collapse;
+        }
+
+        td {
+            border: 1px solid #ffffff;
+            text-align: center;
+            padding-top: 15px;
+            padding-bottom: 15px;
+        }
+
+        .al-center {
+            text-align: center;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .button-group {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .form-half {
+            width: 50%;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <table>
+        <tr>
+            <td>
+                <div class="container al-center" id="App1">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2>Счетчик {{counter}}</h2>
+                    <div class="button-group">
+                        <button class="btn btn-primary">Добавить</button>
+                        <button class="btn btn-danger">Вычесть</button>
+                       
+                    </div>
+                    <hr>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App2">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2>Счетчик {{counter}}</h2>
+                    <div class="button-group">
+                        <button class="btn btn-primary" v-on:click="counter++">Добавить</button>
+                        <button class="btn btn-danger" v-on:click="counter--">Вычесть</button>
+                    </div>
+                    <hr>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App3">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2> {{title}}</h2>
+                    <div>
+                        <input class="form-control form-half" type="text" v-bind:placeholder="placeholderString"/>
+
+                    </div>
+                    <button class="btn btn-primary form-half mt-3">Добавить</button>
+                    <hr>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App4">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2> {{title}}</h2>
+                    <div>
+                        <input 
+                        class="form-control form-half" 
+                        type="text" 
+                        v-bind:placeholder="placeholderString"
+                        v-bind:value="inputValue" v-on:input="inputValue = $event.target.value" />
+
+                    </div>
+                    <h3>Введенное значение: {{inputValue}}</h3>
+                    <button class="btn btn-primary form-half mt-3">Добавить</button>
+                    <hr>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App5">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2> {{title}}</h2>
+                    <div>
+                        <input 
+                        class="form-control form-half" 
+                        type="text" 
+                        v-bind:placeholder="placeholderString"
+                        v-bind:value="inputValue" v-on:input="inputValue = $event.target.value" />
+
+                    </div>
+                    <h3>Введенное значение: {{inputValue}}</h3>
+                    <button class="btn btn-primary form-half mt-3">Добавить</button>
+                    <hr/>
+                    <ul class="list">
+                        <li class="list-item" v-for="myNote in notes">
+                            {{myNote}}
+                        </li>
+                    </ul>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App6">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2> {{title}}</h2>
+                    <div>
+                        <input 
+                        class="form-control form-half" 
+                        type="text" 
+                        v-bind:placeholder="placeholderString"
+                        v-bind:value="inputValue" 
+                        v-on:input="inputValue = $event.target.value"
+                        v-on:keypress.enter="addNote"/>
+
+                    </div>
+                    <h3>Введенное значение: {{inputValue}}</h3>
+                    <button class="btn btn-primary form-half mt-3" v-on:click="addNote">Добавить</button>
+                    <hr/>
+                    <ul class="list">
+                        <li class="list-item" v-for="myNote in notes">
+                            {{myNote}}
+                        </li>
+                    </ul>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App7">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2> {{title}}</h2>
+                    <div>
+                        <input 
+                        class="form-control form-half" 
+                        type="text" 
+                        v-bind:placeholder="placeholderString"
+                        v-bind:value="inputValue" 
+                        v-on:input="inputValue = $event.target.value"
+                        v-on:keypress.enter="addNote"/>
+
+                    </div>
+                    <h3>Введенное значение: {{inputValue}}</h3>
+                    <button class="btn btn-primary form-half mt-3" v-on:click="addNote">Добавить</button>
+                    <hr/>
+                    <ul class="list">
+                        <li class="list-item" v-for="(myNote, index) in notes">
+                            ({{index + 1}}) {{myNote}}
+                            <button class="btn btn-danger btn-sm" v-on:click="deleteNote(index)">Удалить</button>
+                        </li>
+                    </ul>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App8">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2> {{title}}</h2>
+                    <div>
+                        <input 
+                        class="form-control form-half" 
+                        type="text" 
+                        v-bind:placeholder="placeholderString"
+                        v-bind:value="inputValue" 
+                        v-on:input="inputValue = $event.target.value"
+                        v-on:keypress.enter="addNote"/>
+
+                    </div>
+                    <h3>Введенное значение: {{inputValue}}</h3>
+                    <button class="btn btn-primary form-half mt-3" v-on:click="addNote">Добавить</button>
+                    <hr/>
+                    <ul class="list" v-if="notes.length !== 0">
+                        <li class="list-item" v-for="(myNote, index) in notes">
+                            ({{index + 1}}) {{myNote}}
+                            <button class="btn btn-danger btn-sm" v-on:click="deleteNote(index)">Удалить</button>
+                        </li>
+                    </ul>
+                    <div v-if="notes.length === 0">
+                        <h3>Заметок пока нет. Добавьте первую</h3>
+                    </div>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+        <tr>
+            <td>
+                <div class="container al-center" id="App9">
+                <h1>{{ header }}</h1>
+                <div class="card">
+                    <h2> {{title}}</h2>
+                    <div>
+                        <input 
+                        class="form-control form-half" 
+                        type="text" 
+                        :placeholder="placeholderString"
+                        :value="inputValue" 
+                        @input="inputValue = $event.target.value"
+                        @keypress.enter="addNote"/>
+
+                    </div>
+                    <h3>Введенное значение: {{inputValue}}</h3>
+                    <button class="btn btn-primary form-half mt-3" @click="addNote">Добавить</button>
+                    <hr/>
+                    <h3>Количество заметок: {{notesCount}}</h3>
+                    <ul class="list" v-if="notes.length !== 0">
+                        <li class="list-item" v-for="(myNote, index) in notes">
+                            ({{index + 1}}) {{myNote}}
+                            <button class="btn btn-danger btn-sm" @click="deleteNote(index)">Удалить</button>
+                        </li>
+                    </ul>
+                    <div v-if="notes.length === 0">
+                        <h3>Заметок пока нет. Добавьте первую</h3>
+                    </div>
+                </div>
+                </div>
+            </td>
+        </tr>
+
+
+    </table>
+
+    <script src="vue.global.prod.js"></script>
+    <script src="apps.js"></script>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>

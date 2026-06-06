@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Словарь терминов Vue</title>
+    <link rel="stylesheet" href="assets/css/bootstrap-superhero.min.css">
+    <style>
+        body {
+            padding-top: 25px;
+            padding-bottom: 40px;
+        }
+
+        .term-card {
+            height: 100%;
+        }
+
+        .term-code {
+            color: #66d9ef;
+            font-weight: 700;
+        }
+
+        .term-example {
+            margin-bottom: 0;
+            white-space: pre-wrap;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="container">
+        <header class="text-center mb-5">
+            <h1>Подробный словарь терминов Vue</h1>
+            <p class="lead">
+                Краткие объяснения основных понятий Vue.js, которые часто встречаются при изучении фреймворка.
+            </p>
+            <a class="btn btn-primary" href="index.html">Вернуться к упражнениям</a>
+        </header>
+
+        <section class="mb-5">
+            <h2 class="mb-3">Базовые понятия</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Vue</h3>
+                            <p>
+                                JavaScript-фреймворк для создания пользовательских интерфейсов. Vue помогает связывать
+                                данные приложения с HTML-разметкой и автоматически обновлять страницу при изменении данных.
+                            </p>
+                            <pre class="term-example"><code>&lt;script src="vue.global.prod.js"&gt;&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Приложение Vue</h3>
+                            <p>
+                                Объект, созданный через <span class="term-code">Vue.createApp()</span>. Он содержит данные,
+                                методы и настройки, которые Vue использует для управления частью страницы.
+                            </p>
+                            <pre class="term-example"><code>const app = Vue.createApp({
+    data() {
+        return { title: 'Привет, Vue!' };
+    }
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Mount</h3>
+                            <p>
+                                Подключение Vue-приложения к HTML-элементу. Например,
+                                <span class="term-code">app.mount('#App1')</span> говорит Vue управлять элементом с
+                                указанным идентификатором.
+                            </p>
+                            <pre class="term-example"><code>app.mount('#App1');</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Template</h3>
+                            <p>
+                                HTML-разметка, в которой используются выражения Vue, директивы и компоненты. Шаблон
+                                описывает, как данные должны отображаться на странице.
+                            </p>
+                            <pre class="term-example"><code>&lt;div id="app"&gt;
+    &lt;h1&gt;{{ title }}&lt;/h1&gt;
+&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="mb-3">Данные и реактивность</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Data</h3>
+                            <p>
+                                Функция или объект, где хранятся данные компонента: строки, числа, массивы и другие
+                                значения. Когда данные меняются, Vue обновляет интерфейс.
+                            </p>
+                            <pre class="term-example"><code>data() {
+    return {
+        counter: 0,
+        title: 'Счетчик'
+    };
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Реактивность</h3>
+                            <p>
+                                Механизм Vue, который отслеживает изменения данных и автоматически перерисовывает нужные
+                                части страницы. Благодаря этому не нужно вручную менять DOM.
+                            </p>
+                            <pre class="term-example"><code>&lt;h2&gt;{{ counter }}&lt;/h2&gt;
+&lt;button @click="counter++"&gt;+1&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Ref</h3>
+                            <p>
+                                Реактивная ссылка на значение в Composition API. Значение хранится в свойстве
+                                <span class="term-code">.value</span>, например <span class="term-code">counter.value</span>.
+                            </p>
+                            <pre class="term-example"><code>const counter = Vue.ref(0);
+counter.value++;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Computed</h3>
+                            <p>
+                                Вычисляемое свойство, которое зависит от других данных. Vue пересчитывает его только тогда,
+                                когда изменяются связанные значения.
+                            </p>
+                            <pre class="term-example"><code>computed: {
+    doubleCounter() {
+        return this.counter * 2;
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Watch</h3>
+                            <p>
+                                Наблюдатель за изменениями данных. Используется, когда при изменении значения нужно выполнить
+                                дополнительное действие: запрос к серверу, проверку формы или сохранение.
+                            </p>
+                            <pre class="term-example"><code>watch: {
+    inputValue(newValue) {
+        console.log('Новое значение:', newValue);
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Methods</h3>
+                            <p>
+                                Методы компонента. Это функции, которые можно вызывать из шаблона, например при нажатии на
+                                кнопку через <span class="term-code">v-on:click</span>.
+                            </p>
+                            <pre class="term-example"><code>methods: {
+    addCounter() {
+        this.counter++;
+    }
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="mb-3">Директивы Vue</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Интерполяция</h3>
+                            <p>
+                                Вывод данных в HTML с помощью двойных фигурных скобок:
+                                <span class="term-code">{{ message }}</span>. Используется для отображения текста.
+                            </p>
+                            <pre class="term-example"><code>&lt;h1&gt;{{ message }}&lt;/h1&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">v-bind</h3>
+                            <p>
+                                Директива для привязки HTML-атрибутов к данным Vue. Например, можно динамически менять
+                                <span class="term-code">src</span>, <span class="term-code">href</span>,
+                                <span class="term-code">placeholder</span> или <span class="term-code">class</span>.
+                            </p>
+                            <pre class="term-example"><code>&lt;input v-bind:placeholder="placeholderText"&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">v-on</h3>
+                            <p>
+                                Директива для обработки событий. Например,
+                                <span class="term-code">v-on:click</span> запускает код при клике по элементу.
+                            </p>
+                            <pre class="term-example"><code>&lt;button v-on:click="counter++"&gt;Добавить&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">v-model</h3>
+                            <p>
+                                Двустороннее связывание данных. Чаще всего используется в формах: пользователь вводит текст,
+                                а переменная Vue сразу получает новое значение.
+                            </p>
+                            <pre class="term-example"><code>&lt;input v-model="inputValue"&gt;
+&lt;p&gt;{{ inputValue }}&lt;/p&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">v-if</h3>
+                            <p>
+                                Условный вывод элемента. Если условие истинно, элемент появляется в DOM. Если условие ложно,
+                                элемент удаляется из DOM.
+                            </p>
+                            <pre class="term-example"><code>&lt;p v-if="isVisible"&gt;Текст виден&lt;/p&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">v-show</h3>
+                            <p>
+                                Условное отображение элемента через CSS. Элемент остается в DOM, но скрывается или
+                                показывается с помощью свойства <span class="term-code">display</span>.
+                            </p>
+                            <pre class="term-example"><code>&lt;p v-show="isVisible"&gt;Текст скрывается через CSS&lt;/p&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">v-for</h3>
+                            <p>
+                                Директива для вывода списков. Она повторяет элемент для каждого значения массива или объекта.
+                                При использовании списков желательно добавлять уникальный <span class="term-code">key</span>.
+                            </p>
+                            <pre class="term-example"><code>&lt;li v-for="note in notes" v-bind:key="note"&gt;
+    {{ note }}
+&lt;/li&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">v-html</h3>
+                            <p>
+                                Вывод HTML-строки как настоящей разметки. Использовать нужно осторожно, потому что HTML от
+                                пользователя может быть опасен.
+                            </p>
+                            <pre class="term-example"><code>&lt;div v-html="htmlText"&gt;&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="mb-3">Компоненты</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Компонент</h3>
+                            <p>
+                                Самостоятельная часть интерфейса со своей разметкой, данными и логикой. Компоненты помогают
+                                разбивать приложение на понятные и повторно используемые блоки.
+                            </p>
+                            <pre class="term-example"><code>app.component('user-card', {
+    template: '&lt;div class="card"&gt;Пользователь&lt;/div&gt;'
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Props</h3>
+                            <p>
+                                Входные параметры компонента. Родительский компонент передает данные дочернему через props,
+                                а дочерний использует их для отображения или логики.
+                            </p>
+                            <pre class="term-example"><code>app.component('user-card', {
+    props: ['name'],
+    template: '&lt;h3&gt;{{ name }}&lt;/h3&gt;'
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Emit</h3>
+                            <p>
+                                Отправка события из дочернего компонента родителю. Так дочерний компонент сообщает, что
+                                пользователь что-то сделал: нажал кнопку, выбрал значение или отправил форму.
+                            </p>
+                            <pre class="term-example"><code>&lt;button @click="$emit('save')"&gt;Сохранить&lt;/button&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Slot</h3>
+                            <p>
+                                Место внутри компонента, куда родитель может вставить свою разметку. Слоты делают компоненты
+                                более гибкими.
+                            </p>
+                            <pre class="term-example"><code>&lt;template&gt;
+    &lt;div class="card"&gt;
+        &lt;slot&gt;&lt;/slot&gt;
+    &lt;/div&gt;
+&lt;/template&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Lifecycle Hooks</h3>
+                            <p>
+                                Хуки жизненного цикла компонента. Это функции, которые вызываются на разных этапах: создание,
+                                монтаж на страницу, обновление и удаление.
+                            </p>
+                            <pre class="term-example"><code>mounted() {
+    console.log('Компонент появился на странице');
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Single File Component</h3>
+                            <p>
+                                Компонент в файле <span class="term-code">.vue</span>, где обычно есть блоки
+                                <span class="term-code">&lt;template&gt;</span>, <span class="term-code">&lt;script&gt;</span>
+                                и <span class="term-code">&lt;style&gt;</span>.
+                            </p>
+                            <pre class="term-example"><code>&lt;template&gt;
+    &lt;h1&gt;{{ title }}&lt;/h1&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+export default {
+    data() {
+        return { title: 'Компонент Vue' };
+    }
+};
+&lt;/script&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-5">
+            <h2 class="mb-3">Архитектура и экосистема</h2>
+            <div class="row g-4">
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Options API</h3>
+                            <p>
+                                Способ описания компонента через разделы <span class="term-code">data</span>,
+                                <span class="term-code">methods</span>, <span class="term-code">computed</span> и
+                                <span class="term-code">watch</span>. Удобен для начала изучения Vue.
+                            </p>
+                            <pre class="term-example"><code>export default {
+    data() {
+        return { counter: 0 };
+    },
+    methods: {
+        add() {
+            this.counter++;
+        }
+    }
+};</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Composition API</h3>
+                            <p>
+                                Способ организации логики через функцию <span class="term-code">setup()</span>,
+                                <span class="term-code">ref</span>, <span class="term-code">reactive</span> и другие функции.
+                                Полезен в больших компонентах.
+                            </p>
+                            <pre class="term-example"><code>setup() {
+    const counter = Vue.ref(0);
+
+    return {
+        counter
+    };
+}</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Vue Router</h3>
+                            <p>
+                                Официальная библиотека маршрутизации. Она позволяет создавать несколько страниц внутри одного
+                                Vue-приложения без полной перезагрузки браузера.
+                            </p>
+                            <pre class="term-example"><code>const routes = [
+    { path: '/', component: HomePage },
+    { path: '/terms', component: TermsPage }
+];</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Pinia</h3>
+                            <p>
+                                Официальная библиотека для общего состояния приложения. Используется, когда данные нужны сразу
+                                нескольким компонентам.
+                            </p>
+                            <pre class="term-example"><code>export const useCounterStore = defineStore('counter', {
+    state: () => ({ counter: 0 })
+});</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">Vite</h3>
+                            <p>
+                                Инструмент сборки и локальный сервер разработки. Часто используется для создания современных
+                                Vue-проектов.
+                            </p>
+                            <pre class="term-example"><code>npm create vite@latest my-vue-app -- --template vue
+npm run dev</code></pre>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="card term-card">
+                        <div class="card-body">
+                            <h3 class="h5">DOM</h3>
+                            <p>
+                                Объектная модель HTML-документа. Vue управляет DOM автоматически: добавляет, обновляет и
+                                удаляет элементы на основе состояния приложения.
+                            </p>
+                            <pre class="term-example"><code>&lt;div id="app"&gt;{{ message }}&lt;/div&gt;</code></pre>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
