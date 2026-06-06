@@ -160,6 +160,39 @@ const App9 = {
     }
 }
 
+const App10 = {
+    data() {
+        return {
+            header: "Упражение 10. Связывание с v-model и watch",
+            counter: 1,
+            title: "Список заметок",
+            placeholderString: "Введите заметку",
+            inputValue: "",
+            notes: ['Заметка 1']
+        }
+    },
+    methods: {
+        addNote() {
+            this.notes.push(this.inputValue)
+        },
+        deleteNote(index) {
+            this.notes.splice(index, 1)
+        }
+    },
+    computed: {
+        notesCount() {
+            return this.notes.length
+        }
+    },
+    watch: {
+        inputValue(value) {
+            if (value.length > 20) {
+                this.inputValue = ''
+            }
+        }
+    }
+}
+
 Vue.createApp(App1).mount('#App1')
 Vue.createApp(App2).mount('#App2')
 Vue.createApp(App3).mount('#App3')
@@ -169,3 +202,4 @@ Vue.createApp(App6).mount('#App6')
 Vue.createApp(App7).mount('#App7')
 Vue.createApp(App8).mount('#App8')
 Vue.createApp(App9).mount('#App9')
+Vue.createApp(App10).mount('#App10')
